@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thay Sousa | Personal Trainer em Portugal</title>
+<meta name="description" content="Personal trainer com foco em hipertrofia, perda de gordura e condicionamento físico. Licenciada em Educação Física e TEEF. Agende a sua avaliação.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;
+  --bg2:#0b0b0b;
+  --card:#121212;
+  --line:#242424;
+  --lime:#C8F02F;
+  --lime-d:#a9cc1f;
+  --text:#fff;
+  --muted:#a8a8a8;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:84px 0}
+.eyebrow{display:inline-block;color:var(--lime);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+h1,h2,h3{line-height:1.1;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:16px}
+.lead{color:var(--muted);max-width:620px;font-size:1.05rem}
+.hl{color:var(--lime)}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);color:#000;font-weight:800;font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;padding:16px 28px;border-radius:999px;border:2px solid var(--lime);cursor:pointer;font-family:inherit;transition:.2s}
+.btn:hover{background:transparent;color:var(--lime);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border-color:#3a3a3a}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn.block{width:100%}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand img{height:46px;width:auto}
+.menu{display:flex;align-items:center;gap:30px}
+.menu a:not(.btn){font-weight:600;font-size:.88rem;color:#ddd;transition:.2s}
+.menu a:not(.btn):hover{color:var(--lime)}
+.menu .btn{padding:11px 20px;font-size:.8rem}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center}
+.burger .ico{width:28px;height:28px}
+.burger .x{display:none}
+.burger[aria-expanded=true] .x{display:block}
+.burger[aria-expanded=true] .b{display:none}
+
+/* hero */
+.hero{padding:130px 0 70px;background:radial-gradient(900px 500px at 85% 10%,rgba(200,240,47,.14),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:20px}
+.hero p.lead{margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:center;font-weight:500;font-size:.95rem;color:#ddd}
+.checks .ico{color:var(--lime)}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:var(--r);border:1px solid var(--line)}
+.hero-photo::before{content:"";position:absolute;inset:18px -14px -14px 18px;border:2px solid var(--lime);border-radius:var(--r);z-index:-1}
+.badge{position:absolute;left:-18px;bottom:28px;background:var(--lime);color:#000;padding:14px 18px;border-radius:14px;font-weight:800;line-height:1.2;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.badge small{display:block;font-weight:600;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
+
+/* trust */
+.trust{padding:0;background:var(--bg2);border-block:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{display:flex;gap:14px;align-items:center;padding:26px 18px;border-right:1px solid var(--line)}
+.trust-item:last-child{border:0}
+.trust-item .ico{color:var(--lime);width:30px;height:30px}
+.trust-item strong{display:block;font-size:.92rem;line-height:1.3}
+.trust-item span{font-size:.78rem;color:var(--muted)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-photos img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+.about-photos img:first-child{grid-row:span 2;aspect-ratio:3/4.4}
+.about-photos img:not(:first-child){aspect-ratio:1/1.1}
+.about p{color:var(--muted);margin-bottom:16px}
+.about p strong{color:#fff}
+.creds{display:grid;gap:12px;margin:26px 0 30px}
+.cred{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cred .ico{color:var(--lime);width:26px;height:26px;margin-top:2px}
+.cred b{display:block;font-size:.95rem}
+.cred span{font-size:.84rem;color:var(--muted)}
+
+/* services */
+.services{background:var(--bg2);border-block:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px 26px;transition:.25s}
+.card:hover{border-color:var(--lime);transform:translateY(-5px)}
+.card .ic{width:58px;height:58px;border-radius:16px;background:rgba(200,240,47,.1);color:var(--lime);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.card .ic .ico{width:28px;height:28px}
+.card h3{font-size:1.25rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.93rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px;counter-reset:s}
+.step{position:relative;padding:28px 24px 24px;border-top:3px solid var(--lime);background:var(--card);border-radius:0 0 var(--r) var(--r)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:2.6rem;font-weight:900;color:var(--lime);line-height:1;margin-bottom:14px}
+.step h3{font-size:1.1rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* testimonial */
+.testi{background:var(--lime);color:#000}
+.testi .eyebrow{color:#000;opacity:.7}
+.quote{max-width:820px;margin:0 auto;text-align:center}
+.quote .q{width:46px;height:46px;margin:0 auto 18px;fill:#000;stroke:none}
+.stars{display:flex;justify-content:center;gap:4px;margin-bottom:20px}
+.stars .ico{fill:#000;stroke:#000;width:22px;height:22px}
+.quote blockquote{font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:600;line-height:1.55;margin-bottom:24px}
+.quote cite{font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.88rem}
+.quote cite small{display:block;font-weight:600;opacity:.7;text-transform:none;letter-spacing:0;font-size:.82rem}
+
+/* cta */
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.cta-grid .lead{margin-bottom:26px}
+.contact-list{display:grid;gap:14px}
+.contact-list div{display:flex;gap:12px;align-items:center;color:#ddd;font-weight:500}
+.contact-list .ico{color:var(--lime)}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px 26px;display:grid;gap:16px}
+form h3{font-size:1.3rem}
+form p.sm{color:var(--muted);font-size:.88rem;margin-top:-8px}
+label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ccc;display:grid;gap:7px}
+input,select{width:100%;background:#000;border:1.5px solid #303030;border-radius:12px;color:#fff;padding:14px 16px;font:inherit;font-size:.95rem;transition:.2s}
+input:focus,select:focus{outline:none;border-color:var(--lime)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C8F02F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+
+/* faq */
+.faq{background:var(--bg2);border-top:1px solid var(--line)}
+.faq-list{max-width:780px;margin:44px auto 0;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 22px}
+details[open]{border-color:var(--lime)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary .ico{color:var(--lime);transition:.2s}
+details[open] summary .ico{transform:rotate(180deg)}
+details p{color:var(--muted);padding-bottom:20px;font-size:.94rem}
+
+footer{padding:40px 0 100px;border-top:1px solid var(--line);text-align:center}
+footer img{height:70px;margin:0 auto 16px}
+footer p{color:var(--muted);font-size:.82rem}
+.socials{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.socials a{width:44px;height:44px;border-radius:50%;border:1.5px solid #333;display:flex;align-items:center;justify-content:center;transition:.2s}
+.socials a:hover{border-color:var(--lime);color:var(--lime)}
+
+.float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--lime);color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(200,240,47,.35);transition:.2s}
+.float:hover{transform:scale(1.08)}
+.float .ico{width:30px;height:30px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:900px){
+  section{padding:64px 0}
+  .burger{display:flex}
+  .menu{position:fixed;top:68px;left:0;right:0;background:#000;flex-direction:column;align-items:stretch;gap:0;padding:10px 4% 26px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.3s;max-height:calc(100vh - 68px);overflow:auto}
+  .menu.open{transform:none}
+  .menu a:not(.btn){padding:16px 4px;border-bottom:1px solid var(--line);font-size:1rem}
+  .menu .btn{margin-top:20px;padding:16px}
+  .hero{padding-top:104px}
+  .hero-grid,.about-grid,.cta-grid{grid-template-columns:1fr;gap:40px}
+  .hero-photo{max-width:420px;margin-inline:auto;width:calc(100% - 14px)}
+  .badge{left:-8px}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .trust-item:nth-child(2){border-right:0}
+  .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cards,.steps{grid-template-columns:1fr}
+  .hero-cta .btn{width:100%}
+}
+@media(max-width:480px){
+  .trust-item{flex-direction:column;text-align:center;padding:22px 10px;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- Ícones SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3 0 2.2 1 3.5 2.5 3.5z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 13l2 2 4-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7zM22 2 11 13"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h3c0 3-1 4-4 4v5zm12 0c3 0 7-1 7-8V5a1 1 0 0 0-1-1h-5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h3c0 3-1 4-4 4v5z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Thay Sousa Personal Trainer"><img src="img/logo.png" alt="Thay Sousa Personal Trainer"></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#agendar" class="btn">Agendar avaliação</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg class="ico b"><use href="#i-menu"/></svg>
+      <svg class="ico x"><use href="#i-x"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Personal Trainer · Portugal</span>
+      <h1>Treino com método para o seu corpo <span class="hl">mudar de verdade.</span></h1>
+      <p class="lead">Acompanhamento personalizado, focado em hipertrofia, perda de gordura e condicionamento físico. Com atenção, técnica e motivação em cada sessão.</p>
+      <div class="hero-cta">
+        <a href="#agendar" class="btn"><svg class="ico"><use href="#i-wa"/></svg>Quero agendar a minha avaliação</a>
+        <a href="#servicos" class="btn ghost">Ver como posso ajudar</a>
+      </div>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Treinos individuais e adaptados ao seu objetivo</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Acompanhamento próximo, sessão após sessão</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Profissional licenciada em Educação Física</li>
+      </ul>
+    </div>
+    <div class="hero-photo reveal">
+      <img src="img/thay-3.png" alt="Thay Sousa, personal trainer, de braços cruzados no ginásio">
+      <div class="badge">Licenciada<small>Educação Física · TEEF</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><svg class="ico"><use href="#i-cap"/></svg><div><strong>Licenciada desde 2015</strong><span>Educação Física</span></div></div>
+    <div class="trust-item"><svg class="ico"><use href="#i-award"/></svg><div><strong>Curso TEEF</strong><span>Técnico Especialista em Exercício Físico</span></div></div>
+    <div class="trust-item"><svg class="ico"><use href="#i-pin"/></svg><div><strong>Em Portugal desde 2024</strong><span>Experiência no Brasil e cá</span></div></div>
+    <div class="trust-item"><svg class="ico"><use href="#i-heart"/></svg><div><strong>Atendimento humano</strong><span>Paciência e dedicação</span></div></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-photos reveal">
+      <img src="img/thay-2.png" alt="Thay Sousa no ginásio" loading="lazy">
+      <img src="img/thay-1.png" alt="Thay Sousa de camisola da marca" loading="lazy" style="object-position:center 20%">
+      <img src="img/thay-3.png" alt="Thay Sousa em frente ao logótipo TS" loading="lazy" style="object-position:center 30%">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre a Thay</span>
+      <h2>Quem vai estar <span class="hl">ao seu lado</span> no treino</h2>
+      <p>Sou a <strong>Thay Sousa</strong>, personal trainer em Portugal desde 2024. Antes disso, trabalhei no Brasil como <strong>instrutora de sala</strong>, onde acompanhei de perto o dia a dia de quem treina.</p>
+      <p>Hoje o meu trabalho é ajudar pessoas a ganhar massa muscular, perder gordura e melhorar o condicionamento físico, com um treino que faz sentido para a sua rotina e o seu nível.</p>
+      <div class="creds">
+        <div class="cred"><svg class="ico"><use href="#i-cap"/></svg><div><b>Licenciatura em Educação Física</b><span>Concluída em 2015, no Brasil</span></div></div>
+        <div class="cred"><svg class="ico"><use href="#i-award"/></svg><div><b>TEEF – Técnico Especialista em Exercício Físico</b><span>Formação concluída em 2020, em Portugal</span></div></div>
+      </div>
+      <a href="#agendar" class="btn">Falar com a Thay</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="wrap center">
+    <span class="eyebrow">Objetivos</span>
+    <h2>Qual é o <span class="hl">seu objetivo?</span></h2>
+    <p class="lead">Cada plano é construído a partir de si: o seu ponto de partida, a sua disponibilidade e onde quer chegar.</p>
+    <div class="cards" style="text-align:left">
+      <article class="card reveal">
+        <div class="ic"><svg class="ico"><use href="#i-dumbbell"/></svg></div>
+        <h3>Hipertrofia</h3>
+        <p>Treino orientado para ganho de massa muscular, com progressão de cargas, técnica correta e foco em resultados visíveis.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg class="ico"><use href="#i-flame"/></svg></div>
+        <h3>Perda de gordura</h3>
+        <p>Estratégia de treino para reduzir gordura corporal mantendo a massa magra, sem sofrimento desnecessário.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg class="ico"><use href="#i-activity"/></svg></div>
+        <h3>Condicionamento físico</h3>
+        <p>Mais energia, fôlego e força no dia a dia. Ideal para quem quer começar ou voltar a treinar com segurança.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="wrap center">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Do primeiro contacto ao <span class="hl">resultado</span></h2>
+    <p class="lead">Um processo simples, sem complicações.</p>
+    <div class="steps" style="text-align:left">
+      <div class="step reveal"><h3>Conversamos</h3><p>Fala-me do seu objetivo, da sua rotina e de qualquer limitação ou lesão. Fazemos a avaliação inicial.</p></div>
+      <div class="step reveal"><h3>Montamos o plano</h3><p>Treino individual, ajustado ao seu nível e à sua disponibilidade semanal.</p></div>
+      <div class="step reveal"><h3>Evoluímos juntas(os)</h3><p>Acompanho cada sessão, corrijo a execução e ajusto o plano conforme a sua evolução.</p></div>
+    </div>
+    <div style="margin-top:44px"><a href="#agendar" class="btn">Começar agora</a></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTO -->
+<section class="testi" id="depoimentos">
+  <div class="wrap">
+    <div class="quote reveal">
+      <span class="eyebrow">Depoimento de aluna</span>
+      <svg class="ico q"><use href="#i-quote"/></svg>
+      <div class="stars" aria-label="5 estrelas">
+        <svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg>
+      </div>
+      <blockquote>“Quero deixar aqui o meu agradecimento à Thay, minha personal trainer, pelo excelente acompanhamento, pela dedicação, paciência e profissionalismo. Estou extremamente satisfeita com os meus treinos e com todo o carinho e atenção que ela tem comigo. É maravilhoso ter ao nosso lado uma profissional que nos incentiva, nos motiva e acredita no nosso potencial. Super recomendo o seu trabalho, de olhos fechados!”</blockquote>
+      <cite>Isabel Neves<small>Aluna de personal training</small></cite>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section id="agendar">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <span class="eyebrow">Vamos começar</span>
+      <h2>Pronto(a) para dar o <span class="hl">primeiro passo?</span></h2>
+      <p class="lead">Preencha os dados e fale diretamente comigo pelo WhatsApp. Respondo para combinarmos a sua avaliação.</p>
+      <div class="contact-list">
+        <div><svg class="ico"><use href="#i-wa"/></svg>Resposta direta pelo WhatsApp</div>
+        <div><svg class="ico"><use href="#i-target"/></svg>Plano pensado para o seu objetivo</div>
+        <div><svg class="ico"><use href="#i-pin"/></svg>Treinos presenciais em Portugal</div>
+      </div>
+    </div>
+    <form id="leadForm" class="reveal">
+      <h3>Agende a sua avaliação</h3>
+      <p class="sm">Leva menos de 1 minuto.</p>
+      <label>O seu nome<input type="text" id="nome" placeholder="Como se chama?" required autocomplete="name"></label>
+      <label>Objetivo principal
+        <select id="objetivo" required>
+          <option value="" disabled selected>Selecione</option>
+          <option>Hipertrofia (ganhar massa muscular)</option>
+          <option>Perda de gordura</option>
+          <option>Condicionamento físico</option>
+          <option>Ainda não sei, quero conversar</option>
+        </select>
+      </label>
+      <label>Já treina atualmente?
+        <select id="nivel" required>
+          <option value="" disabled selected>Selecione</option>
+          <option>Nunca treinei</option>
+          <option>Treino há pouco tempo</option>
+          <option>Já treino há bastante tempo</option>
+        </select>
+      </label>
+      <button type="submit" class="btn block"><svg class="ico"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap center">
+    <span class="eyebrow">Dúvidas frequentes</span>
+    <h2>Perguntas <span class="hl">comuns</span></h2>
+    <div class="faq-list" style="text-align:left">
+      <details><summary>Nunca treinei. Posso começar com personal?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Sim. Aliás, é a melhor forma de começar: aprende a executar corretamente desde o início, evita lesões e ganha confiança.</p></details>
+      <details><summary>Quanto tempo até ver resultados?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Depende do ponto de partida, da regularidade e da alimentação. Com consistência, as primeiras mudanças em força e disposição aparecem logo nas primeiras semanas. Na avaliação, falamos de expectativas realistas.</p></details>
+      <details><summary>Como funciona a avaliação inicial?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Conversamos sobre o seu objetivo, histórico, rotina e possíveis limitações. A partir daí, defino a melhor estratégia de treino para si.</p></details>
+      <details><summary>Preciso de estar inscrito(a) num ginásio?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Os treinos são presenciais, num ginásio. Escreva-me pelo WhatsApp e explico-lhe como organizar as sessões.</p></details>
+      <details><summary>Como marco a minha primeira sessão?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Basta preencher o formulário acima. A mensagem segue diretamente para o meu WhatsApp e combinamos o melhor dia e horário.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Thay Sousa Personal Trainer">
+    <div class="socials">
+      <a href="https://wa.me/351000000000" aria-label="WhatsApp" data-wa><svg class="ico"><use href="#i-wa"/></svg></a>
+      <a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener" data-ig><svg class="ico"><use href="#i-ig"/></svg></a>
+    </div>
+    <p>© <span id="y"></span> Thay Sousa · Personal Trainer · Portugal</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/351000000000" class="float" aria-label="Falar no WhatsApp" data-wa><svg class="ico"><use href="#i-wa"/></svg></a>
+
+<script>
+  // ====== CONFIGURAR ======
+  const WHATSAPP = "351000000000";   // número com indicativo, só dígitos (ex: 351912345678)
+  const INSTAGRAM = "";              // ex: https://instagram.com/seuusuario
+  // ========================
+
+  const msgBase = "Olá Thay! Vi o seu site e gostaria de agendar uma avaliação.";
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msgBase)}`);
+  const ig=document.querySelector('[data-ig]'); INSTAGRAM?ig.href=INSTAGRAM:ig.remove();
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  const setMenu=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
+  burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('keydown',e=>e.key==='Escape'&&setMenu(false));
+
+  document.getElementById('leadForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=nome.value.trim(),o=objetivo.value,l=nivel.value;
+    const t=`Olá Thay! Sou ${n}.\nObjetivo: ${o}\nTreino atualmente: ${l}\nGostaria de agendar uma avaliação.`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`,'_blank');
+  });
+
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
